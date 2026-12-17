@@ -1,5 +1,7 @@
 # Google News to Telegram
 
+![Pipeline: Google News, Gemini, post builder, Telegram](docs/pipeline.png)
+
 A small pipeline that pulls headlines from Google News, enriches each one with Gemini, and posts it to a Telegram channel.
 
 ## What it does

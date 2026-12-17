@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="456" viewBox="0 0 1200 456" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Pipeline: Google News RSS, then Gemini enrichment, then post builder, then a Telegram channel. A scheduler runs it every 5 minutes and a sent links file prevents duplicates.">
+<defs>
+<marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#E8EEF7"/></marker>
+</defs>
+<rect width="1200" height="456" rx="24" fill="#0F1B2D"/>
+<text x="600" y="68" font-size="34" font-weight="700" text-anchor="middle" fill="#FFFFFF">Google News to Telegram pipeline</text>
+<text x="600" y="104" font-size="20" text-anchor="middle" fill="#AFC0D8">Ingest, enrich with AI, publish</text>
+
+<g>
+<rect x="30" y="150" width="240" height="162" rx="16" fill="#1B2D47" stroke="#4C8DFF" stroke-width="3"/>
+<text x="150" y="190" font-size="17" font-weight="700" text-anchor="middle" fill="#4C8DFF">1  INGEST</text>
+<text x="150" y="232" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">Google News</text>
+<text x="150" y="266" font-size="18" text-anchor="middle" fill="#D5E0F0">RSS feed</text>
+<text x="150" y="288" font-size="18" text-anchor="middle" fill="#D5E0F0">feedparser + pandas</text>
+</g>
+<g>
+<rect x="330" y="150" width="240" height="162" rx="16" fill="#1B2D47" stroke="#B58CFF" stroke-width="3"/>
+<text x="450" y="190" font-size="17" font-weight="700" text-anchor="middle" fill="#B58CFF">2  TRANSFORM</text>
+<text x="450" y="232" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">Gemini</text>
+<text x="450" y="266" font-size="18" text-anchor="middle" fill="#D5E0F0">country, category,</text>
+<text x="450" y="288" font-size="18" text-anchor="middle" fill="#D5E0F0">urgency, summary</text>
+</g>
+<g>
+<rect x="630" y="150" width="240" height="162" rx="16" fill="#1B2D47" stroke="#F2B84B" stroke-width="3"/>
+<text x="750" y="190" font-size="17" font-weight="700" text-anchor="middle" fill="#F2B84B">3  FORMAT</text>
+<text x="750" y="232" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">Post builder</text>
+<text x="750" y="266" font-size="18" text-anchor="middle" fill="#D5E0F0">badge, flag, hashtag,</text>
+<text x="750" y="288" font-size="18" text-anchor="middle" fill="#D5E0F0">summary, link</text>
+</g>
+<g>
+<rect x="930" y="150" width="240" height="162" rx="16" fill="#1B2D47" stroke="#3FC48A" stroke-width="3"/>
+<text x="1050" y="190" font-size="17" font-weight="700" text-anchor="middle" fill="#3FC48A">4  PUBLISH</text>
+<text x="1050" y="232" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">Telegram</text>
+<text x="1050" y="266" font-size="18" text-anchor="middle" fill="#D5E0F0">channel post</text>
+<text x="1050" y="288" font-size="18" text-anchor="middle" fill="#D5E0F0">via the Bot API</text>
+</g>
+
+<line x1="274" y1="225" x2="326" y2="225" stroke="#E8EEF7" stroke-width="4" marker-end="url(#a)"/>
+<line x1="574" y1="225" x2="626" y2="225" stroke="#E8EEF7" stroke-width="4" marker-end="url(#a)"/>
+<line x1="874" y1="225" x2="926" y2="225" stroke="#E8EEF7" stroke-width="4" marker-end="url(#a)"/>
+
+<rect x="30" y="350" width="1140" height="66" rx="14" fill="#16253B" stroke="#33496A" stroke-width="2"/>
+<text x="600" y="390" font-size="20" text-anchor="middle" fill="#E8EEF7">Runs every 5 minutes with a scheduler. Each run posts one new item. sent_links.json prevents duplicates.</text>
+</svg>
