@@ -1,0 +1,12 @@
+# secrets
+.env
+
+# runtime files
+sent_links.json
+log.txt
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
