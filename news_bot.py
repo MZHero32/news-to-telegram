@@ -25,7 +25,7 @@ df = pd.DataFrame(Google_new)
 # pip install -U google-genai requests feedparser pandas
 from google import genai
 
-# المفاتيح بتتقرا من الـ environment variables (مش مكتوبة في الكود)
+# Keys are read from environment variables (never written in the code)
 gem_api = os.environ["GEMINI_API_KEY"]
 client = genai.Client(api_key=gem_api)
 
@@ -78,7 +78,7 @@ Rules:
 
 df = df.head(30)
 
-# فلتر: شيل الأخبار اللي اتبعتت قبل كده، وخد خبر جديد واحد في كل تشغيل
+# Skip news that was already posted, and take one new item per run
 SENT_FILE = "sent_links.json"
 sent = set(json.load(open(SENT_FILE))) if os.path.exists(SENT_FILE) else set()
 df = df[~df["link"].isin(sent)].head(1).copy()
@@ -89,10 +89,10 @@ df['urgency'] = df['title'].apply(urgencyClassifier)
 df['summary'] = df['title'].apply(ai_summarygenerator)
 
 ## Data Loading
-# ---------- الإعدادات ----------
+# ---------- Settings ----------
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT = os.environ["TELEGRAM_CHAT_ID"]
-CHANNEL_NAME = "@GoogleNew32"   # غيّره لاسم قناتك
+CHANNEL_NAME = "@GoogleNew32"   # change to your channel username
 
 CATEGORY_ICONS = {
     "politics": "🏛", "sports": "⚽", "sport": "⚽", "business": "💼",
@@ -116,7 +116,7 @@ FLAGS = {
 }
 
 
-# ---------- شكل البوست ----------
+# ---------- Post format ----------
 def clean(x):
     return str(x).strip().strip(".")
 
@@ -151,7 +151,7 @@ def make_post(row):
     )
 
 
-# ---------- الإرسال ----------
+# ---------- Sending ----------
 def send(text):
     for _ in range(3):
         r = requests.post(
@@ -164,7 +164,7 @@ def send(text):
             },
             timeout=20,
         )
-        if r.status_code == 429:  # تليجرام بيقول بطّئ
+        if r.status_code == 429:  # Telegram asks us to slow down
             time.sleep(r.json().get("parameters", {}).get("retry_after", 5) + 1)
             continue
         print(r.status_code, r.text[:120])
@@ -172,12 +172,12 @@ def send(text):
         return
 
 
-# ---------- التشغيل ----------
+# ---------- Run ----------
 if df.empty:
     print("No new news.")
 else:
     for _, row in df.iterrows():
         send(make_post(row))
         sent.add(row["link"])
-        json.dump(sorted(sent), open(SENT_FILE, "w"))  # احفظ بعد كل خبر
+        json.dump(sorted(sent), open(SENT_FILE, "w"))  # save after each post
         time.sleep(3)
